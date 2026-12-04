@@ -1,11 +1,13 @@
 import { JwtAuthGuard } from "../guards/jwt-auth.guard";
 import { CreateExpenseDto } from "./dto/create-expense.dto";
+import { UploadReceiptDto } from "./dto/upload-receipt.dto";
 import { FindExpensesQueryDto } from "./dto/find-expenses.query";
 import { CurrentUser } from "../decorators/current-user.decorator";
 import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, Post, Query, UseGuards } from "@nestjs/common";
-import { StoreExpenseUseCase, FindExpensesUseCase, DeleteExpenseUseCase } from "../../application/use-cases";
+import { StoreExpenseUseCase, FindExpensesUseCase, DeleteExpenseUseCase, UploadMediaUseCase } from "../../application/use-cases";
 import { StoreExpenseResponseDto } from "../../application/use-cases/store-expense-use-case/store-expense.dto";
 import { FindExpensesResponseDto } from "../../application/use-cases/find-expenses-use-case/find-expenses.dto";
+import { UploadMediaResponseDto } from "../../application/use-cases/upload-media/upload-media.dto";
 import { ApiTags, ApiOperation, ApiOkResponse, ApiCreatedResponse, ApiNoContentResponse, ApiNotFoundResponse, ApiBearerAuth, ApiBadRequestResponse, ApiUnprocessableEntityResponse, ApiUnauthorizedResponse } from "@nestjs/swagger";
 
 @ApiTags("Expenses")
@@ -15,7 +17,24 @@ export class ExpensesController {
         private readonly _storeExpenseUseCase: StoreExpenseUseCase,
         private readonly _findExpensesUseCase: FindExpensesUseCase,
         private readonly _deleteExpenseUseCase: DeleteExpenseUseCase,
+        private readonly _uploadMediaUseCase: UploadMediaUseCase,
     ) { }
+
+    @Post("receipt-upload-url")
+    @HttpCode(HttpStatus.CREATED)
+    @UseGuards(JwtAuthGuard)
+    @ApiBearerAuth()
+    @ApiOperation({ summary: "Get a presigned URL to upload a receipt photo directly to storage" })
+    @ApiCreatedResponse({ description: "Presigned upload URL generated. The client must PUT the file, then send the returned objectKey as 'receipt' when creating the expense." })
+    @ApiBadRequestResponse({ description: "Validation failed (missing file name or content type)." })
+    @ApiUnprocessableEntityResponse({ description: "Media type not allowed." })
+    @ApiUnauthorizedResponse({ description: "Missing, invalid, or expired access token." })
+    public requestReceiptUploadUrl(
+        @CurrentUser() userId: string,
+        @Body() { fileName, contentType }: UploadReceiptDto,
+    ): Promise<UploadMediaResponseDto> {
+        return this._uploadMediaUseCase.execute({ userId, fileName, contentType });
+    }
 
     @Post()
     @HttpCode(HttpStatus.CREATED)

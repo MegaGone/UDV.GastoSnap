@@ -13,7 +13,7 @@ export class ExpenseItemDto {
     category: ExpenseCategory;
     date: string;
     note: string | null;
-    receipt: string | null;
+    receiptUrl: string | null;
     createdAt: string;
 
     constructor(
@@ -23,7 +23,7 @@ export class ExpenseItemDto {
         category: ExpenseCategory,
         date: string,
         note: string | null,
-        receipt: string | null,
+        receiptUrl: string | null,
         createdAt: string,
     ) {
         this.id = id;
@@ -32,7 +32,7 @@ export class ExpenseItemDto {
         this.category = category;
         this.date = date;
         this.note = note;
-        this.receipt = receipt;
+        this.receiptUrl = receiptUrl;
         this.createdAt = createdAt;
     }
 }
