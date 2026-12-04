@@ -1,0 +1,20 @@
+# ─── Backend (NestJS / Node) ───
+UDV.Student.Backend/node_modules/
+UDV.Student.Backend/dist/
+UDV.Student.Backend/.env
+UDV.Student.Backend/*.sqlite
+UDV.Student.Backend/*.sqlite3
+UDV.Student.Backend/coverage/
+UDV.Student.Backend/*.tsbuildinfo
+# Using npm — reject pnpm lockfiles
+UDV.Student.Backend/pnpm-lock.yaml
+UDV.Student.Backend/pnpm-workspace.yaml
+
+# ─── OS / Editor ───
+.DS_Store
+Thumbs.db
+*.log
+.atl
+
+# ─── PDFs ───
+*.pdf
