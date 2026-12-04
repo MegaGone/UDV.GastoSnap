@@ -1,14 +1,14 @@
 # ─── Backend (NestJS / Node) ───
-UDV.Student.Backend/node_modules/
-UDV.Student.Backend/dist/
-UDV.Student.Backend/.env
-UDV.Student.Backend/*.sqlite
-UDV.Student.Backend/*.sqlite3
-UDV.Student.Backend/coverage/
-UDV.Student.Backend/*.tsbuildinfo
+UDV.GastoSnap.Backend/node_modules/
+UDV.GastoSnap.Backend/dist/
+UDV.GastoSnap.Backend/.env
+UDV.GastoSnap.Backend/*.sqlite
+UDV.GastoSnap.Backend/*.sqlite3
+UDV.GastoSnap.Backend/coverage/
+UDV.GastoSnap.Backend/*.tsbuildinfo
 # Using npm — reject pnpm lockfiles
-UDV.Student.Backend/pnpm-lock.yaml
-UDV.Student.Backend/pnpm-workspace.yaml
+UDV.GastoSnap.Backend/pnpm-lock.yaml
+UDV.GastoSnap.Backend/pnpm-workspace.yaml
 
 # ─── OS / Editor ───
 .DS_Store
