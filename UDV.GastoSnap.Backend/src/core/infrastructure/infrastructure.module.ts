@@ -6,7 +6,7 @@ import { ExpenseSchema } from "./schemas/expense.schema";
 import { S3Provider } from "./providers/s3.provider";
 import { UserRepository } from "./repositories/user.repository";
 import { ExpenseRepository } from "./repositories/expense.repository";
-import { S3_CLIENT, S3_CLIENT_KEY } from "./providers/s3.client";
+import { S3_INTERNAL_CLIENT, S3_INTERNAL_CLIENT_KEY, S3_PUBLIC_CLIENT, S3_PUBLIC_CLIENT_KEY } from "./providers/s3.client";
 import { JwtTokenProvider } from "./providers/jwt-token.provider";
 import { ITokenProvider } from "../domain/providers/token.provider";
 import { ICryptoProvider } from "../domain/providers/crypto.provider";
@@ -24,7 +24,8 @@ import { RedisSessionStore } from "./providers/redis-session-store.provider";
         JwtModule.register({}),
     ],
     providers: [
-        S3_CLIENT,
+        S3_INTERNAL_CLIENT,
+        S3_PUBLIC_CLIENT,
         RedisProvider,
         { provide: IStorageProvider, useClass: S3Provider },
         { provide: IUserRepository, useClass: UserRepository },
@@ -36,7 +37,8 @@ import { RedisSessionStore } from "./providers/redis-session-store.provider";
     exports: [
         REDIS_CLIENT,
         ISessionStore,
-        S3_CLIENT_KEY,
+        S3_INTERNAL_CLIENT_KEY,
+        S3_PUBLIC_CLIENT_KEY,
         ITokenProvider,
         IUserRepository,
         IExpenseRepository,

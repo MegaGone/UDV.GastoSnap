@@ -1,0 +1,22 @@
+.expense-card {
+  width: 100%;
+  margin: 8px 0;
+}
+
+.expense-card ion-note {
+  margin-left: 8px;
+}
+
+.receipt-thumb {
+  --size: 56px;
+  margin-top: 8px;
+}
+
+.empty-state {
+  margin-top: 25%;
+  color: var(--ion-color-medium);
+}
+
+ion-fab[slot='fixed'] {
+  margin-bottom: env(safe-area-inset-bottom);
+}

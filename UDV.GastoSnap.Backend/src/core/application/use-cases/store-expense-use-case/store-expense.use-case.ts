@@ -27,8 +27,6 @@ export class StoreExpenseUseCase {
             receipt,
         });
 
-        // Field and business-rule validation happens in the entity. Here we only need
-        // to confirm that a provided receipt key belongs to the user and was uploaded.
         if (expense.receipt)
             await this.assertReceiptUploaded(expense.userId, expense.receipt);
 

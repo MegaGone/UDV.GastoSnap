@@ -1,0 +1,80 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>
+      {{ userLabel }} · #{{ carneLast4 }}
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar color="primary">
+    <ion-title size="small">Total: Q {{ total | number:'1.2-2' }}</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-item lines="none">
+      <ion-select
+        label="Categoría"
+        [(ngModel)]="selectedCategory"
+        interface="popover"
+      >
+        <ion-select-option value="ALL">Todas</ion-select-option>
+        @for (cat of categories; track cat) {
+          <ion-select-option [value]="cat">{{ categoryLabels[cat] }}</ion-select-option>
+        }
+      </ion-select>
+    </ion-item>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (loaded && filteredExpenses.length === 0) {
+    <div class="empty-state ion-text-center ion-padding">
+      <ion-icon name="receipt-outline" size="large"></ion-icon>
+      <ion-text>
+        @if (selectedCategory === 'ALL') {
+          <p>Aún no tienes gastos registrados.</p>
+        } @else {
+          <p>No tienes gastos en esta categoría.</p>
+        }
+      </ion-text>
+    </div>
+  }
+
+  <ion-list>
+    @for (expense of filteredExpenses; track expense.id) {
+      <ion-item-sliding #slide>
+        <ion-item lines="none">
+          <ion-card class="expense-card">
+            <ion-card-header>
+              <ion-card-title>{{ expense.description }}</ion-card-title>
+              <ion-card-subtitle>Q {{ expense.amount | number:'1.2-2' }}</ion-card-subtitle>
+            </ion-card-header>
+            <ion-card-content>
+              <ion-chip color="primary">{{ categoryLabels[expense.category] }}</ion-chip>
+              <ion-note>{{ expense.date | date:'mediumDate' }}</ion-note>
+              @if (expense.receiptUrl) {
+                <ion-thumbnail class="receipt-thumb">
+                  <ion-img [src]="expense.receiptUrl" alt="Recibo"></ion-img>
+                </ion-thumbnail>
+              }
+            </ion-card-content>
+          </ion-card>
+        </ion-item>
+
+        <ion-item-options side="end">
+          <ion-item-option color="danger" (click)="confirmDelete(expense, slide)">
+            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    }
+  </ion-list>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/expenses/new">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

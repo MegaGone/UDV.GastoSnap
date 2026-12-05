@@ -1,0 +1,7 @@
+{
+  "name": "UDV.GastoSnap.Mobile",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

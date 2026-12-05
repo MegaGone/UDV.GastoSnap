@@ -18,7 +18,6 @@ export class RolesGuard implements CanActivate {
             context.getClass(),
         ]);
 
-        // No @Roles metadata -> route is not role-restricted.
         if (!requiredRoles || requiredRoles.length === 0) return true;
 
         const request = context.switchToHttp().getRequest<AuthenticatedRequest>();

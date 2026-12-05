@@ -1,0 +1,83 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Crear cuenta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form #form="ngForm" (ngSubmit)="onSubmit(form)">
+    <ion-list>
+      <ion-item>
+        <ion-input
+          label="Nombre de usuario"
+          labelPlacement="floating"
+          name="username"
+          [(ngModel)]="username"
+          #usernameCtrl="ngModel"
+          required
+          minlength="8"
+        ></ion-input>
+      </ion-item>
+      @if (usernameCtrl.invalid && usernameCtrl.touched) {
+        <ion-text color="danger"><small class="field-error">El nombre debe tener al menos 8 caracteres.</small></ion-text>
+      }
+
+      <ion-item>
+        <ion-input
+          label="Correo"
+          labelPlacement="floating"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          #emailCtrl="ngModel"
+          required
+          email
+        ></ion-input>
+      </ion-item>
+      @if (emailCtrl.invalid && emailCtrl.touched) {
+        <ion-text color="danger"><small class="field-error">Ingresa un correo válido.</small></ion-text>
+      }
+
+      <ion-item>
+        <ion-input
+          label="Contraseña"
+          labelPlacement="floating"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          #passwordCtrl="ngModel"
+          required
+          minlength="6"
+        ></ion-input>
+      </ion-item>
+      @if (passwordCtrl.invalid && passwordCtrl.touched) {
+        <ion-text color="danger"><small class="field-error">La contraseña debe tener al menos 6 caracteres.</small></ion-text>
+      }
+
+      <ion-item>
+        <ion-input
+          label="Confirmar contraseña"
+          labelPlacement="floating"
+          type="password"
+          name="confirmPassword"
+          [(ngModel)]="confirmPassword"
+          #confirmCtrl="ngModel"
+          required
+        ></ion-input>
+      </ion-item>
+      @if (passwordsMismatch && confirmCtrl.touched) {
+        <ion-text color="danger"><small class="field-error">Las contraseñas no coinciden.</small></ion-text>
+      }
+    </ion-list>
+
+    <ion-button expand="block" type="submit" [disabled]="form.invalid || passwordsMismatch || submitting">
+      Registrarme
+    </ion-button>
+    <ion-button expand="block" fill="clear" routerLink="/login">
+      Ya tengo cuenta
+    </ion-button>
+  </form>
+</ion-content>

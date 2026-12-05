@@ -1,0 +1,107 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/expenses"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nuevo gasto</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <ion-list>
+      <ion-item>
+        <ion-input
+          label="Descripción"
+          labelPlacement="floating"
+          formControlName="description"
+          maxlength="50"
+        ></ion-input>
+      </ion-item>
+      @if (controlInvalid('description')) {
+        <ion-text color="danger"><small class="field-error">La descripción debe tener entre 3 y 50 caracteres.</small></ion-text>
+      }
+
+      <ion-item>
+        <ion-input
+          label="Monto (Q)"
+          labelPlacement="floating"
+          type="number"
+          inputmode="decimal"
+          formControlName="amount"
+        ></ion-input>
+      </ion-item>
+      @if (controlInvalid('amount')) {
+        <ion-text color="danger"><small class="field-error">Ingresa un monto mayor a 0 con máximo 2 decimales.</small></ion-text>
+      }
+
+      <ion-item>
+        <ion-select label="Categoría" labelPlacement="floating" formControlName="category" placeholder="Selecciona">
+          @for (cat of categories; track cat) {
+            <ion-select-option [value]="cat">{{ categoryLabels[cat] }}</ion-select-option>
+          }
+        </ion-select>
+      </ion-item>
+      @if (controlInvalid('category')) {
+        <ion-text color="danger"><small class="field-error">Selecciona una categoría.</small></ion-text>
+      }
+
+      <ion-item>
+        <ion-label position="stacked">Fecha</ion-label>
+        <ion-datetime
+          presentation="date"
+          formControlName="date"
+          [max]="maxDate"
+        ></ion-datetime>
+      </ion-item>
+      @if (controlInvalid('date')) {
+        <ion-text color="danger"><small class="field-error">La fecha es obligatoria y no puede ser futura.</small></ion-text>
+      }
+
+      <ion-item>
+        <ion-textarea
+          label="Nota"
+          labelPlacement="floating"
+          formControlName="note"
+          maxlength="150"
+          [autoGrow]="true"
+        ></ion-textarea>
+      </ion-item>
+      @if (controlInvalid('note')) {
+        <ion-text color="danger"><small class="field-error">La nota es obligatoria para la categoría "Otros" (máx. 150 caracteres).</small></ion-text>
+      }
+    </ion-list>
+
+    <div class="receipt-section">
+      <ion-text color="medium">
+        <p>Recibo @if (photoRequired) { <strong>(obligatorio para montos ≥ Q100)</strong> } @else { (opcional) }</p>
+      </ion-text>
+
+      @if (photo) {
+        <div class="preview">
+          <ion-img [src]="photo.dataUrl" alt="Vista previa del recibo"></ion-img>
+          <ion-button fill="clear" color="danger" (click)="removePhoto()">
+            <ion-icon slot="start" name="close-circle"></ion-icon>
+            Quitar
+          </ion-button>
+          <ion-button fill="clear" (click)="takePhoto()">
+            <ion-icon slot="start" name="camera-reverse"></ion-icon>
+            Volver a tomar
+          </ion-button>
+        </div>
+      } @else {
+        <ion-button expand="block" fill="outline" (click)="takePhoto()">
+          <ion-icon slot="start" name="camera"></ion-icon>
+          Tomar foto del recibo
+        </ion-button>
+        @if (photoRequired) {
+          <ion-text color="danger"><small class="field-error">Debes adjuntar la foto del recibo.</small></ion-text>
+        }
+      }
+    </div>
+
+    <ion-button expand="block" type="submit" [disabled]="!canSubmit">
+      Guardar
+    </ion-button>
+  </form>
+</ion-content>

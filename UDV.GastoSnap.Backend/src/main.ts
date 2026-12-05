@@ -10,6 +10,8 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const config = app.get(ConfigService);
 
+  app.enableCors();
+
   const { PORT, API_VERSION, DEBUG_MODE, SCALAR_THEME } =
     config.getOrThrow<IGlobalConfiguration>("GLOBAL");
 

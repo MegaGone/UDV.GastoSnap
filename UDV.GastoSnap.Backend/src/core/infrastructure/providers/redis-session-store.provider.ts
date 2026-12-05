@@ -49,8 +49,6 @@ export class RedisSessionStore implements ISessionStore {
         const jtis = await this._redis.smembers(this.userSetKey(userId));
         if (jtis.length === 0) return [];
 
-        // Session keys expire on their own, but their jti lingers in the set.
-        // Check which ones are still alive and prune the stale entries.
         const pipeline = this._redis.pipeline();
         jtis.forEach((jti) => pipeline.exists(this.sessionKey(userId, jti)));
         const results = await pipeline.exec();

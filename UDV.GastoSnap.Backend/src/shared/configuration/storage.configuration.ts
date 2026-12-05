@@ -5,6 +5,7 @@ export interface IStorageConfiguration {
     STORAGE_REGION: string;
     STORAGE_ACCESS_KEY: string;
     STORAGE_SECRET_KEY: string;
+    STORAGE_ENDPOINT: string;
     STORAGE_PUBLIC_ENDPOINT: string;
 }
 
@@ -13,5 +14,6 @@ export default registerAs<IStorageConfiguration>("STORAGE", () => ({
     STORAGE_REGION: process.env.STORAGE_REGION || "us-east-1",
     STORAGE_SECRET_KEY: process.env.STORAGE_SECRET_KEY || "minioadmin",
     STORAGE_ACCESS_KEY: process.env.STORAGE_ACCESS_KEY || "minioadmin",
+    STORAGE_ENDPOINT: process.env.STORAGE_ENDPOINT || "http://localhost:9000",
     STORAGE_PUBLIC_ENDPOINT: process.env.STORAGE_PUBLIC_ENDPOINT || "http://localhost:9000",
 }));

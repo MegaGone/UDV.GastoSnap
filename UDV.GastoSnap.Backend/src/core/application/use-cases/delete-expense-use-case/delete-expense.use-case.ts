@@ -13,7 +13,6 @@ export class DeleteExpenseUseCase {
     public async execute({ userId, expenseId }: DeleteExpenseRequestDto): Promise<void> {
         const expense = await this._expenseRepository.findById(expenseId);
 
-        // Treat "not found" and "not owned" identically so existence is not leaked.
         if (!expense || expense.userId !== userId)
             throw new ExpenseNotFoundException(ExpenseExceptionCode.EXPENSE_NOT_FOUND, "Expense not found");
 

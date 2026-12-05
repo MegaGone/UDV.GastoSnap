@@ -39,8 +39,6 @@ export class UploadMediaUseCase {
         if (!uploadUrl || uploadUrl === "")
             throw new MediaTypeUploadException(MediaExceptionCode.ERROR_UPLOADING_MEDIA, "Error uploading media");
 
-        // The object key must be persisted only after the client confirms the upload;
-        // signing a URL does not mean the file actually exists in storage yet.
         return new UploadMediaResponseDto(this._defaultMethod, uploadUrl, objectKey, this._expirationTimeInSeconds, { "Content-Type": contentType })
     }
 }

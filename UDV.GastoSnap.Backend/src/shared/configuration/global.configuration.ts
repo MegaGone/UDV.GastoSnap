@@ -16,8 +16,8 @@ export interface IGlobalConfiguration {
     JWT_ACCESS_EXPIRATION: string;
     JWT_REFRESH_EXPIRATION: string;
     ALLOWED_MEDIA_TYPE: Array<string>;
-    PRESIGNED_URL_EXPIRE_TIME: number; // SS
-    PRESIGNED_READ_URL_EXPIRE_TIME: number; // SS
+    PRESIGNED_URL_EXPIRE_TIME: number;
+    PRESIGNED_READ_URL_EXPIRE_TIME: number;
 }
 
 export default registerAs<IGlobalConfiguration>("GLOBAL", () => ({

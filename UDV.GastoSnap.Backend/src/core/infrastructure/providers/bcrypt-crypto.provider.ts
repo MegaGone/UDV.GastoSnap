@@ -22,8 +22,6 @@ export class BcryptCryptoProvider implements ICryptoProvider {
         return bcrypt.compare(plain, hash);
     }
 
-    // sha256 for long opaque tokens (e.g. refresh tokens). Deterministic and
-    // without bcrypt's 72-byte input limit.
     public hash(value: string): string {
         return createHash("sha256").update(value).digest("hex");
     }

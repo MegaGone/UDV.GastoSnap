@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { DeleteObjectCommand, GetObjectCommand, HeadObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { IStorageConfiguration } from 'src/shared/configuration/storage.configuration';
+import { S3_INTERNAL_CLIENT_KEY, S3_PUBLIC_CLIENT_KEY } from './s3.client';
 import { IStorageProvider, IStorageProviderOptions, IStorageProviderResponse, IStorageReadOptions } from "src/core/domain/providers/storage.provider";
 
 export class S3Provider implements IStorageProvider {
@@ -10,8 +11,10 @@ export class S3Provider implements IStorageProvider {
     private readonly _logger = new Logger(S3Provider.name);
 
     constructor(
-        @Inject('S3_CLIENT')
-        private readonly _s3Client: S3Client,
+        @Inject(S3_PUBLIC_CLIENT_KEY)
+        private readonly _publicS3Client: S3Client,
+        @Inject(S3_INTERNAL_CLIENT_KEY)
+        private readonly _internalS3Client: S3Client,
         private readonly _configService: ConfigService
     ) {
         const { STORAGE_BUCKET } = this._configService.getOrThrow<IStorageConfiguration>("STORAGE");
@@ -28,7 +31,7 @@ export class S3Provider implements IStorageProvider {
             });
 
             const uploadUrl: string = await getSignedUrl(
-                this._s3Client,
+                this._publicS3Client,
                 command,
                 {
                     expiresIn: expiresIn,
@@ -50,7 +53,7 @@ export class S3Provider implements IStorageProvider {
                 Bucket: this._bucket,
             });
 
-            return await getSignedUrl(this._s3Client, command, { expiresIn });
+            return await getSignedUrl(this._publicS3Client, command, { expiresIn });
         } catch (error) {
             this._logger.error(`[INFRA][S3 PROVIDER] ${error}`);
             return "";
@@ -59,7 +62,7 @@ export class S3Provider implements IStorageProvider {
 
     public async objectExists(objectKey: string): Promise<boolean> {
         try {
-            await this._s3Client.send(new HeadObjectCommand({ Key: objectKey, Bucket: this._bucket }));
+            await this._internalS3Client.send(new HeadObjectCommand({ Key: objectKey, Bucket: this._bucket }));
             return true;
         } catch (error) {
             const err = error as { name?: string; $metadata?: { httpStatusCode?: number } };
@@ -74,9 +77,8 @@ export class S3Provider implements IStorageProvider {
 
     public async deleteObject(objectKey: string): Promise<void> {
         try {
-            await this._s3Client.send(new DeleteObjectCommand({ Key: objectKey, Bucket: this._bucket }));
+            await this._internalS3Client.send(new DeleteObjectCommand({ Key: objectKey, Bucket: this._bucket }));
         } catch (error) {
-            // A failed cleanup only leaves an orphan object; it must not break the caller.
             this._logger.error(`[INFRA][S3 PROVIDER] ${error}`);
         }
     }
